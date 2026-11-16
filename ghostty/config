@@ -1,0 +1,43 @@
+# Ghostty 設定（alacritty.toml から移植）
+# キーバインドは 1 行も上書きしない: herdr 側は prefix(ctrl+q) + ctrl+alt+* に寄せてあり、
+# どちらも Ghostty の既定キーバインドに存在しないため衝突しない（既定 93 バインドを実測確認済み）。
+# タブ・ウィンドウ操作は Ghostty 既定の cmd+*（cmd+t / cmd+w / cmd+1..9 等）をそのまま使う。
+
+# ---- 見た目 ----
+font-family = HackGen Console NF
+font-size = 14
+# TokyoNight Storm は Ghostty 標準搭載（alacritty の手書き [colors.*] 表を丸ごと置換）
+theme = TokyoNight Storm
+# 背景はテーマ本来の #24283b を使う（黒上書きは試した結果やめた。戻すなら下を有効化）
+# background = #000000
+background-opacity = 0.8
+# 背景のぼかしは無効。透過（上の 0.8）は残したまま、すりガラス状の「くもり」だけを消す。
+# 既定も false だが、意図的に切っていることを示すため明示する。
+# 戻すなら true（強度 20 相当。整数で強度指定も可。上げすぎると描画・性能が不安定になる）。
+# macOS 26.0 以降なら macos-glass-regular / macos-glass-clear も選べる。
+background-blur = false
+
+# alacritty の window.decorations = "Buttonless" 相当。
+# hidden ではなく transparent + macos-window-buttons = hidden を使う:
+# hidden スタイルの HiddenTitlebarTerminalWindow は tabbingMode = .disallowed を立てるため、
+# cmd+t（new_tab）がタブを作れず新規ウィンドウにフォールバックしてしまう。
+# transparent なら Buttonless 相当の見た目のままネイティブタブが機能する。
+macos-titlebar-style = transparent
+macos-window-buttons = hidden
+
+# ---- ベル → macOS 通知 ----
+# 既定は no-system。system を有効化してデスクトップ通知を出す
+# （alacritty でやっていた BEL→osascript のハックはこれで不要）
+bell-features = system,attention,title
+
+# ---- SSH 先の terminfo 対策 ----
+# 既定は no-ssh-env,no-ssh-terminfo。このままだと ssh 先に TERM=xterm-ghostty が渡り、
+# 該当 terminfo の無いホスト（devbox の Ubuntu 等）で表示が壊れる。
+# devbox には tic / infocmp が両方あるため ssh-terminfo が使える（実測確認済み）。
+shell-integration-features = cursor,no-sudo,title,ssh-env,ssh-terminfo,path
+
+# ---- 既定のまま使う設定（書かない判断のメモ）----
+# macos-option-as-alt: unset のまま = option は文字合成（¥ 等の入力を壊さない）
+# shell-integration = detect: zsh 統合を任せる。herdr やプロンプトと干渉したら none へ
+# clipboard-read = ask: herdr --remote の画像ブリッジで確認が頻発するようなら allow へ
+# confirm-close-surface = true / copy-on-select = true / term = xterm-ghostty

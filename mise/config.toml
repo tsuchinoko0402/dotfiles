@@ -1,0 +1,134 @@
+# mise bootstrap 共通設定（個人用 Mac 2台 / 仕事用 Mac 共通）
+# 各環境固有の差分は config.personal.toml / config.work.toml（Git管理外）で重ねる
+min_version = "2026.10.4"
+
+[settings]
+idiomatic_version_file_enable_tools = ["python", "node", "ruby", "terraform"]
+
+[tools]
+python = "3.12"
+node = "24"
+# Neovim native LSP 用言語サーバー
+"go:golang.org/x/tools/gopls" = "latest"
+"npm:bash-language-server" = "latest"
+"npm:pyright" = "latest"
+"npm:typescript" = "latest"
+"npm:typescript-language-server" = "latest"
+
+[bootstrap.brew]
+# 手動で入れていた既存アプリを brew 管理下に取り込む
+adopt = true
+
+[bootstrap.packages]
+# 基本・ビルドツール
+"brew:coreutils" = "latest"
+"brew:findutils" = "latest"
+"brew:grep" = "latest"
+"brew:bash" = "latest"
+"brew:pkgconf" = "latest"
+"brew:openssl@3" = "latest"
+"brew:zlib" = "latest"
+"brew:zstd" = "latest"
+"brew:gcc" = "latest"
+
+# シェル・端末・プロンプト・補完
+"brew:zsh" = "latest"
+"brew:zsh-completions" = "latest"
+"brew:zplug" = "latest"
+"brew:starship" = "latest"
+"brew:herdr" = "latest"
+"brew:tmux" = "latest"
+"brew:hunk" = "latest"
+"brew:zoxide" = "latest"
+"brew-cask:ghostty" = "latest"
+"brew-cask:font-hackgen" = "latest"
+"brew-cask:font-hackgen-nerd" = "latest"
+
+# Git・GitHub
+"brew:git" = "latest"
+"brew:git-delta" = "latest"
+"brew:gitui" = "latest"
+"brew:tig" = "latest"
+"brew:gh" = "latest"
+"brew:gibo" = "latest"
+"brew:act" = "latest"
+"brew:pre-commit" = "latest"
+
+# ファイル検索・閲覧・データ処理
+"brew:bat" = "latest"
+"brew:fd" = "latest"
+"brew:fselect" = "latest"
+"brew:ripgrep" = "latest"
+"brew:ripgrep-all" = "latest"
+"brew:lsd" = "latest"
+"brew:tree" = "latest"
+"brew:tokei" = "latest"
+"brew:jq" = "latest"
+"brew:yq" = "latest"
+"brew:grex" = "latest"
+"brew:wget" = "latest"
+"brew:nkf" = "latest"
+"brew:pandoc" = "latest"
+"brew:rlwrap" = "latest"
+
+# エディタ・開発言語・ツール
+"brew:neovim" = "latest"
+"brew:go" = "latest"
+"brew:rustup" = "latest"
+"brew:uv" = "latest"
+"brew:poetry" = "latest"
+"brew:hatch" = "latest"
+"brew:protobuf" = "latest"
+"brew:buf" = "latest"
+"brew:grpcurl" = "latest"
+"brew:yarn" = "latest"
+"brew:gnupg" = "latest"
+"brew:pinentry-mac" = "latest"
+
+# コンテナ・DB・クラウド
+"brew:colima" = "latest"
+"brew:docker" = "latest"
+"brew:docker-buildx" = "latest"
+"brew:docker-compose" = "latest"
+"brew:docker-credential-helper" = "latest"
+"brew:mysql-client" = "latest"
+"brew:libpq" = "latest"
+"brew:redis" = "latest"
+"brew:awscli" = "latest"
+"brew:mas" = "latest"
+
+# 共通 GUI アプリ
+"brew-cask:alt-tab" = "latest"
+"brew-cask:appcleaner" = "latest"
+"brew-cask:coteditor" = "latest"
+"brew-cask:db-browser-for-sqlite" = "latest"
+"brew-cask:dbeaver-community" = "latest"
+"brew-cask:hammerspoon" = "latest"
+"brew-cask:insomnia" = "latest"
+"brew-cask:karabiner-elements" = "latest"
+"brew-cask:meetingbar" = "latest"
+"brew-cask:menumeters" = "latest"
+"brew-cask:obsidian" = "latest"
+"brew-cask:raycast" = "latest"
+"brew-cask:rectangle" = "latest"
+"brew-cask:visual-studio-code" = "latest"
+
+[dotfiles]
+"~/.zshenv" = { source = "~/develop/dotfiles/.zshenv" }
+"~/.zshrc" = { source = "~/develop/dotfiles/.zshrc" }
+"~/.zlogin" = { source = "~/develop/dotfiles/.zlogin" }
+"~/.gitconfig" = { source = "~/develop/dotfiles/.gitconfig" }
+"~/.tmux.conf" = { source = "~/develop/dotfiles/.tmux.conf" }
+"~/.pythonstartup" = { source = "~/develop/dotfiles/.pythonstartup" }
+"~/.config/ghostty/config" = { source = "~/develop/dotfiles/ghostty/config" }
+"~/.config/herdr/config.toml" = { source = "~/develop/dotfiles/herdr/config.toml" }
+"~/.config/herdr/hunk-split.sh" = { source = "~/develop/dotfiles/herdr/hunk-split.sh" }
+"~/.config/nvim" = { source = "~/develop/dotfiles/nvim" }
+"~/.config/starship.toml" = { source = "~/develop/dotfiles/starship/starship.toml" }
+"~/.hammerspoon/init.lua" = { source = "~/develop/dotfiles/hammerspoon/init.lua" }
+"~/.hammerspoon/ctrlDoublePress.lua" = { source = "~/develop/dotfiles/hammerspoon/ctrlDoublePress.lua" }
+"~/Library/Application Support/Code/User/settings.json" = { source = "~/develop/dotfiles/vscode/settings.json" }
+"~/Library/Application Support/Code/User/keybindings.json" = { source = "~/develop/dotfiles/vscode/keybindings.json" }
+
+[tasks.bootstrap]
+run = "~/develop/dotfiles/scripts/mise-bootstrap-task.sh"

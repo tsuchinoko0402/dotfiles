@@ -1,0 +1,57 @@
+[filter "lfs"]
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+	required = true
+[core]
+	autocrlf = false
+    pager = delta
+	filemode = false
+[alias]
+    st = status -s -b
+    d = diff
+    dc = diff --cached
+    pr = remote prune
+
+    # checkout
+    co = checkout
+
+    # commit
+    cm = commit -a -m
+    firstcm = commit --allow-empty -m \"空コミット\"
+
+    # log
+    l = log --oneline --graph --decorate
+    lp = log --oneline -p
+
+    # branch
+    br = branch
+
+    # reset
+    rh = reset --hard HEAD
+    rs = reset --soft HEAD
+[interactive]
+    diffFilter = delta --color-only
+[delta]
+    navigate = true    # use n and N to move between diff sections
+
+    # delta detects terminal colors automatically; set one of these to disable auto-detection
+    # dark = true
+    # light = true
+[merge]
+    conflictstyle = diff3
+[diff]
+    colorMoved = default
+[credential]
+	helper = osxkeychain
+[init]
+	defaultBranch = main
+[credential "https://github.com"]
+	helper = 
+	helper = !/opt/homebrew/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper = 
+	helper = !/opt/homebrew/bin/gh auth git-credential
+# user.name / user.email などマシン固有の設定はこちらに書く（追跡しない）
+[include]
+	path = ~/.gitconfig.local

@@ -1,0 +1,128 @@
+# 使用している Nerd Fonts なアイコンは https://www.nerdfonts.com/cheat-sheet で検索可能
+format = """
+[\uE0B6](#7cc7e8)\
+$username[ @ ](bg:#7cc7e8 #504946)$hostname[ ](bg:#7cc7e8)\
+[\uE0B0](bg:#f19db5 fg:#7cc7e8)\
+$directory\
+[\uE0B0](fg:#f19db5 bg:#5eb954)\
+$git_branch\
+$git_status\
+[\uE0B0](fg:#5eb954 bg:#812990)\
+$c\
+$elixir\
+$golang\
+$java\
+$julia\
+$nodejs\
+$rust\
+$python\
+[\uE0B0](fg:#812990 bg:#000080)\
+$docker_context\
+[\uE0B0 ](fg:#000080)
+$character
+"""
+
+# コマンドタイムアウトの設定
+command_timeout = 2000
+
+# You can also replace your username with a neat symbol like  to save some space
+[username]
+show_always = true
+style_user = "bg:#7cc7e8 #504946"
+style_root = "bg:#7cc7e8 #504946"
+format = '[$user]($style)'
+
+[hostname]
+format = "[$ssh_symbol$hostname]($style #504946)"
+style = "bg:#7cc7e8"
+ssh_only = false
+disabled = false
+
+[directory]
+style = "bg:#f19db5 #504946"
+format = "[ $path ]($style)"
+truncation_length = 3
+truncation_symbol = "…/"
+
+# Here is how you can shorten some long paths by text replacement
+# similar to mapped_locations in Oh My Posh:
+[directory.substitutions]
+"Documents" = "\U000f0219 "
+"Downloads" = "\uf019"
+"Music" = "\uf001 "
+"Pictures" = "\uf03e"
+# Keep in mind that the order matters. For example:
+# "Important Documents" = "  "
+# will not be replaced, because "Documents" was already substituted before.
+# So either put "Important Documents" before "Documents" or use the substituted version:
+# "Important  " = "  "
+
+# Docker に関する情報表示
+[docker_context]
+symbol = "\ue650 "
+style = "bg:#000080 #c0c0c0"
+format = '[ $symbol $context ]($style)'
+
+# git のステータス表示
+[git_branch]
+symbol = "\ue725"
+style = "bg:#5eb954 #504946"
+format = '[ $symbol $branch ]($style)'
+
+[git_status]
+style = "bg:#5eb954 #504946"
+format = '[$all_status$ahead_behind ]($style)'
+
+# 開発言語ごとの表示
+[c]
+symbol = "\ue649 "
+style = "bg:#812990 #c0c0c0"
+format = '[ $symbol ($version) ]($style)'
+
+[elixir]
+symbol = "\ue62d "
+style = "bg:#812990 #c0c0c0"
+format = '[ $symbol ($version) ]($style)'
+
+[golang]
+symbol = "\ue627 "
+style = "bg:#812990 #c0c0c0"
+format = '[ $symbol ($version) ]($style)'
+
+[java]
+symbol = "\ue66d "
+style = "bg:#812990 #c0c0c0"
+format = '[ $symbol ($version) ]($style)'
+
+[julia]
+symbol = "\ue624 "
+style = "bg:#812990 #c0c0c0"
+format = '[ $symbol ($version) ]($style)'
+
+[nodejs]
+symbol = "\U000f0399 "
+style = "bg:#812990 #c0c0c0"
+format = '[ $symbol ($version) ]($style)'
+
+[rust]
+symbol = "\ue68b "
+style = "bg:#812990 #c0c0c0"
+format = '[ $symbol ($version) ]($style)'
+
+# Python設定：タイムアウトを避けるため高速化
+[python]
+symbol = "\ue606 "
+style = "bg:#812990 #c0c0c0"
+format = '[ $symbol ($version) ]($style)'
+# pyenvのshimsでのタイムアウト問題を解決するため、より高速な検出方法を使用
+detect_extensions = ["py"]
+detect_files = ["requirements.txt", "pyproject.toml", "Pipfile", "setup.py"]
+detect_folders = []
+# Pythonバージョン検出をpyenvから直接取得することで高速化
+python_binary = ["python3", "python"]
+
+[gcloud]
+disabled = true
+
+[aws]
+disabled = true

@@ -1,0 +1,150 @@
+onboarding = false
+[theme]
+name = "catppuccin"
+
+[terminal]
+default_shell = "/bin/zsh"
+
+[keys]
+prefix = "ctrl+q"
+
+# キーの層分担: cmd+* はターミナル層（Ghostty のタブ・ウィンドウ操作）に返し、
+# herdr は prefix(ctrl+q) と ctrl+alt+* だけを使う。ctrl+alt と ctrl+q は Ghostty の
+# 既定キーバインドに 1 つも無く衝突しない（実測確認済み）。cmd に依存しないため、
+# 素の ssh 先や Linux でも同じキーが効き、この config を Mac / Linux で共通化できる。
+# 注意: 配列での割り当てはデフォルトを「上書き」するため、残したいデフォルト（prefix+系）も併記する
+# 反映: herdr server reload-config（またはグローバルメニューの reload config）
+
+# ---- ワークスペース ----
+# 新しい作業を始めるときは新規ワークスペースを作る運用
+# ctrl+alt+n は built-in の new_workspace に割り当てる。以前は [[keys.command]] の
+# type="shell" で `herdr workspace create --cwd ~` を叩き $HOME 固定で開いていたが、
+# type="shell" は --remote attach（--remote-keybindings の既定は local）ではサーバへ
+# 送られず、pod 側の herdr でワークスペースが作られなかった。built-in なら remote でも
+# 効くため、$HOME 固定を諦めて built-in に一本化する。
+# → cwd は new_cwd（既定 follow）に従い起動元 dir を継承する。
+new_workspace    = ["prefix+shift+n", "ctrl+alt+n"]
+new_worktree     = ["prefix+shift+g", "ctrl+alt+e"]
+# close_workspace は ctrl+alt+d を hunk レビューに明け渡して prefix 側だけに戻した。
+# 低頻度かつ破壊的な操作なので prefix の奥に置くほうが安全側で、押し間違いの結果も
+# 「ワークスペースが消える」から「レビューペインが開く」に変わる。
+close_workspace  = "prefix+shift+d"
+workspace_picker = ["prefix+w", "ctrl+alt+p"]
+# previous/next/switch_workspace は既定が unset（prefix+系の等価キーが無い）ため必ず与える
+previous_workspace = "ctrl+alt+["
+next_workspace     = "ctrl+alt+]"
+# ワークスペースが主な作業単位のため、番号ジャンプはタブではなくワークスペースに割り当てる
+switch_workspace   = "ctrl+alt+1..9"
+
+# ---- ナビゲーション ----
+# navigate モード: ↑↓でワークスペース移動 / hjkl でペイン移動 / Esc で抜ける
+goto = ["prefix+g", "ctrl+alt+g"]
+# 直前のペインとのトグル（tmux の last-window 相当。既定 unset）
+last_pane = "ctrl+alt+b"
+# 最新の通知（done/blocked になったエージェント等）のペインへジャンプ
+open_notification_target = ["prefix+o", "ctrl+alt+o"]
+# エージェントがいるペインだけをワークスペース横断で巡回（実質「次/前の作業へ」。既定 unset）
+next_agent     = "ctrl+alt+j"
+previous_agent = "ctrl+alt+k"
+
+# ---- コピー ----
+# copy_mode は --default-config には未掲載だが有効な設定キー
+copy_mode = ["prefix+[", "ctrl+alt+y"]
+
+# ---- タブ ----
+# shift+矢印は herdr が横取りするため、ペイン内アプリには届かない点に注意
+# ctrl+shift 系は kitty protocol 依存で素の端末では不発のため廃止（ctrl+alt に一本化）
+new_tab      = ["prefix+c", "ctrl+alt+t"]
+next_tab     = ["prefix+n", "shift+right", "shift+down"]
+previous_tab = ["prefix+p", "shift+left", "shift+up"]
+switch_tab   = "prefix+1..9"
+
+# ---- ペイン分割（herdr は split_vertical=右分割 / split_horizontal=下分割）----
+split_vertical   = ["prefix+v", "ctrl+alt+period"]
+split_horizontal = ["prefix+minus", "ctrl+alt+comma"]
+
+# ---- ペイン移動（ctrl+alt+j/k が agent 巡回と衝突するため prefix のみ）----
+focus_pane_left  = "prefix+h"
+focus_pane_down  = "prefix+j"
+focus_pane_up    = "prefix+k"
+focus_pane_right = "prefix+l"
+
+# ---- ペインを閉じる ----
+close_pane = ["prefix+x", "ctrl+alt+w"]
+
+# ---- ペイン入れ替え（vim の ctrl+w H/J/K/L 相当。低頻度のため prefix のみ）----
+swap_pane_left  = "prefix+shift+h"
+swap_pane_down  = "prefix+shift+j"
+swap_pane_up    = "prefix+shift+k"
+swap_pane_right = "prefix+shift+l"
+
+# ---- リサイズ（モーダル: 入ってから hjkl、Esc で抜ける）----
+resize_mode = ["prefix+r", "ctrl+alt+r"]
+
+[[keys.command]]
+key = "prefix+alt+g"
+type = "pane"
+command = "lazygit"
+
+# ctrl+alt+d: 起動元ペインの右に「縦分割（split_vertical 相当）」を作り hunk を開く。
+# 差分レビューは 1 日に何度も開くので、4 キーの ctrl+alt+shift+d から 3 キーへ短縮した
+# （d = diff の手癖は維持）。type="pane" は分割方向を指定できないため、type="shell" で
+# ラッパー(hunk-split.sh)を呼び、`herdr pane split --direction right` で右分割に固定する。
+# ラッパーは herdr が custom command に渡す HERDR_ACTIVE_PANE_ID / HERDR_ACTIVE_PANE_CWD
+# から起動元ペインと cwd を受け取り、新ペインへ HERDR_PANE_CMD を注入する。あとは
+# 新ペインの shell が .zshrc のフックで自分で
+# `exec hunk diff --watch` する（split 直後の入力競合を原理的に回避）。exec 置換なので
+# hunk を q で閉じると分割ペインは自動クローズ（＝さっと開いてさっと閉じる）。実ペイン
+# なので既存のペイン移動キー（prefix+h/l, ctrl+alt+b 等）がそのまま使える。エージェント側は
+# hunk-review スキルでこのライブセッションを覗く（hunk session *）。
+# remote attach（hr = herdr-devbox）でも効かせるため、attach 側に
+# --remote-keybindings server を付けている（herdr-devbox 参照）。既定の local
+# keybindings では [[keys.command]] は type を問わず 1 つも効かない: クライアントが
+# 送るローカルプロファイルは keys.command を除いて直列化され（Config::
+# local_keybindings_profile_toml）、受け取ったサーバも parse_client_keybindings で
+# keys.command を clear してからそのクライアント用の keybinds に丸ごと差し替えるため、
+# サーバ側の定義も一緒に消える（herdr 0.8.2 のソースで確認）。
+# server keybindings では pod 側の config.toml の [keys] が使われるので、この
+# セクションは dotfiles-linux 側と同一に保つ（反映は pod で herdr server
+# reload-config）。hunk 本体・hunk-split.sh・.zshrc の HERDR_PANE_CMD フックも
+# pod 側に必要（2026-09-04 時点で devbox には揃っている）。
+[[keys.command]]
+key = "ctrl+alt+d"
+type = "shell"
+command = "bash $HOME/.config/herdr/hunk-split.sh"
+
+# prefix+alt+d: 従来の起動方法（フォールバック）。herdr 組み込みの一時ペインで hunk を
+# 開く。cwd 継承・q で自動クローズは同じだが、分割方向は herdr 既定に従う（上のような
+# 右分割固定ではない）。hunk-split.sh が壊れたときの逃げ道なので、キーは prefix 側の
+# 1 本だけにしておく。type="pane" だから remote でも効く、というのは誤りだった（上記の
+# とおり local keybindings では custom command が全滅する）。remote で効くかどうかは
+# --remote-keybindings の設定次第で、上の ctrl+alt+d と条件は同じ。
+[[keys.command]]
+key = "prefix+alt+d"
+type = "pane"
+command = "hunk diff --watch"
+
+[ui]
+mouse_capture = true
+# タブ名はフック（herdr-tab-title.sh）が自動設定するため、作成時の名前入力を省略
+prompt_new_tab_name = false
+# サイドバーを「対応が必要な順」に並べる（入力待ち・完了が上に浮く）
+agent_panel_sort = "priority"
+# タブ 1 つのワークスペースではタブバーを隠す
+hide_tab_bar_when_single_tab = true
+
+# 裏のワークスペースのエージェント状態変化を通知（ctrl+alt+o でジャンプ）
+# terminal = 外側のターミナル（Ghostty）にデスクトップ通知を出させる（OSC 9/777）。
+# herdr（アプリ内トースト）だと herdr を開いているタブの中でしか見えず、裏の Ghostty
+# タブで done/blocked になったことに気づけないため terminal にする。
+# system（OS の通知サービスを直接叩く）は hr（remote attach）だと pod 側の Linux に
+# 通知が出てしまい手元に届かないので使わない。
+[ui.toast]
+delivery = "terminal"
+
+[experimental]
+# prefix モード中は英数レイアウトへ自動切替（日本語 IME のまま prefix コマンドを効かせる）
+switch_ascii_input_source_in_prefix = true
+# Claude Code など自前カーソル描画の TUI で IME 変換候補ウィンドウを追従させる
+reveal_hidden_cursor_for_cjk_ime = true
+cjk_ime_agents = ["claude"]

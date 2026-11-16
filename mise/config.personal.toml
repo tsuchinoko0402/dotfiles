@@ -1,0 +1,73 @@
+# 個人用 Mac（メイン Mac / MacBook Air）専用設定
+# ~/.config/mise/miserc.local.toml に env = ["personal"] を指定して読み込む
+
+[tools]
+"npm:@marp-team/marp-cli" = "latest"
+
+[bootstrap.packages]
+# CLI / 開発環境（個人用）
+"brew:cabal-install" = "latest"
+"brew:daipeihust/tap/im-select" = "latest"
+"brew:ghc" = "latest"
+"brew:heroku/brew/heroku" = "latest"
+"brew:hugo" = "latest"
+"brew:iproute2mac" = "latest"
+"brew:juliaup" = "latest"
+"brew:miniupnpc" = "latest"
+"brew:mole" = "latest"
+"brew:neomutt" = "latest"
+"brew:nginx" = "latest"
+"brew:notmuch-mutt" = "latest"
+"brew:qemu" = "latest"
+"brew:sbt" = "latest"
+"brew:sl" = "latest"
+"brew:testdisk" = "latest"
+"brew:typst" = "latest"
+"brew:unison" = "latest"
+"brew:w3m" = "latest"
+
+# GUI アプリ（個人用）
+"brew-cask:another-redis-desktop-manager" = "latest"
+"brew-cask:antigravity" = "latest"
+"brew-cask:antigravity-cli" = "latest"
+"brew-cask:antigravity-ide" = "latest"
+"brew-cask:audacity" = "latest"
+"brew-cask:bitwarden" = "latest"
+"brew-cask:cyberduck" = "latest"
+"brew-cask:docker-desktop" = "latest"
+"brew-cask:firefox" = "latest"
+"brew-cask:gcloud-cli" = "latest"
+"brew-cask:gimp" = "latest"
+"brew-cask:github" = "latest"
+"brew-cask:google-chrome" = "latest"
+"brew-cask:google-drive" = "latest"
+"brew-cask:keka" = "latest"
+"brew-cask:musescore" = "latest"
+"brew-cask:onedrive" = "latest"
+"brew-cask:onyx" = "latest"
+"brew-cask:realvnc-connect-viewer" = "latest"
+"brew-cask:slack" = "latest"
+"brew-cask:steam" = "latest"
+"brew-cask:xquartz" = "latest"
+"brew-cask:zoom" = "latest"
+
+# Mac App Store アプリ（個人用）
+"mas:1402042596" = "latest" # AdBlock
+"mas:6755708624" = "latest" # App For Team Meetings
+"mas:682658836" = "latest"  # GarageBand
+"mas:1444383602" = "latest" # Goodnotes
+"mas:408981434" = "latest"  # iMovie
+"mas:361285480" = "latest"  # Keynote
+"mas:302584613" = "latest"  # Amazon Kindle
+"mas:539883307" = "latest"  # LINE
+"mas:6447544433" = "latest" # LINE WORKS
+"mas:361304891" = "latest"  # Numbers
+"mas:6720708363" = "latest" # Obsidian Web Clipper
+"mas:361309726" = "latest"  # Pages
+"mas:1429033973" = "latest" # RunCat
+
+# 個人用 AI 設定（ローカル状態ファイルが混在するため管理対象のみ個別リンク）
+[dotfiles]
+"~/.gemini/GEMINI.md" = { source = "~/develop/dotfiles/ai/gemini/GEMINI.md" }
+"~/.gemini/antigravity-cli/statusline-command.sh" = { source = "~/develop/dotfiles/ai/gemini/antigravity-cli/statusline-command.sh" }
+"~/.gemini/antigravity-cli/hooks/herdr-tab-title.sh" = { source = "~/develop/dotfiles/ai/gemini/antigravity-cli/hooks/herdr-tab-title.sh" }
