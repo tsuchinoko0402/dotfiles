@@ -37,6 +37,17 @@ if [[ ! -e "$HOME/.config/mise/miserc.local.toml" ]]; then
   echo "env = [\"$profile\"]" > "$HOME/.config/mise/miserc.local.toml"
 fi
 
+# 初回実行時に確認プロンプトで止まらないよう設定ファイルを事前 trust する
+for cfg in \
+  "$HOME/.config/mise/config.toml" \
+  "$HOME/.config/mise/config.personal.toml" \
+  "$HOME/.config/mise/config.work.toml" \
+  "$repo_dir/mise/config.toml" \
+  "$repo_dir/mise/config.personal.toml" \
+  "$repo_dir/mise/config.work.toml"
+do
+  [[ -e "$cfg" ]] && mise trust "$cfg" >/dev/null
+done
+
 echo "準備が完了しました。続いて以下を実行してください:"
 echo "  mise bootstrap"
-echo "  mise install"
