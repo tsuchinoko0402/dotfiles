@@ -66,5 +66,6 @@
 # 個人用 AI 設定（ローカル状態ファイルが混在するため管理対象のみ個別リンク）
 [dotfiles]
 "~/.gemini/GEMINI.md" = { source = "~/develop/dotfiles/ai/gemini/GEMINI.md" }
+"~/.gemini/config/skills.json" = { source = "~/develop/dotfiles/ai/gemini/config/skills.personal.json" }
 "~/.gemini/antigravity-cli/statusline-command.sh" = { source = "~/develop/dotfiles/ai/gemini/antigravity-cli/statusline-command.sh" }
 "~/.gemini/antigravity-cli/hooks/herdr-tab-title.sh" = { source = "~/develop/dotfiles/ai/gemini/antigravity-cli/hooks/herdr-tab-title.sh" }

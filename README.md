@@ -23,7 +23,7 @@ macOS 用の個人設定ファイル管理リポジトリ。
 | `starship/` | Starship プロンプト設定 |
 | `hammerspoon/` | Hammerspoon（Ctrl 2 回押しで Ghostty トグル） |
 | `vscode/` | VS Code `settings.json` / `keybindings.json` |
-| `ai/` | 個人用 Antigravity / Gemini / Agent スキル群（プロジェクト誤検出防止のため `ai/` 配下に格納） |
+| `ai/` | 個人用 Antigravity / Gemini 設定と公開 Agent Skills（`ai/skills/` に集約し、`skills.json` 経由で Private リポジトリとあわせて読み込み） |
 
 ## 導入方法（新しい Mac のセットアップ）
 
